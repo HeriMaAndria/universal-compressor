@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compresseur Universel - CSS, JS, HTML, Texte</title>
+    
+    <!-- LZ-String Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+
+    <!-- Container principal -->
+    <div class="compressor">
+        
+        <!-- Header -->
+        <header class="compressor__header">
+            <h1 class="compressor__title">🚀 Compresseur Universel</h1>
+            <p class="compressor__subtitle">Compressez CSS, JavaScript, HTML, JSON, ou n'importe quel texte jusqu'à 80%</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs" role="tablist">
+            <button class="tabs__item tabs__item--active" role="tab" aria-selected="true" onclick="switchTab('css')">
+                💅 CSS
+            </button>
+            <button class="tabs__item" role="tab" aria-selected="false" onclick="switchTab('js')">
+                ⚡ JavaScript
+            </button>
+            <button class="tabs__item" role="tab" aria-selected="false" onclick="switchTab('html')">
+                🌐 HTML
+            </button>
+            <button class="tabs__item" role="tab" aria-selected="false" onclick="switchTab('json')">
+                📋 JSON
+            </button>
+            <button class="tabs__item" role="tab" aria-selected="false" onclick="switchTab('text')">
+                📝 Texte
+            </button>
+        </nav>
+
+        <!-- Tab Content: CSS -->
+        <div id="tab-css" class="tab-content tab-content--active">
+            <div class="info-banner">
+                <h3 class="info-banner__title">💅 Compression CSS</h3>
+                <p class="info-banner__text">Réduisez la taille de vos fichiers CSS et intégrez-les directement dans votre HTML :</p>
+                <ul class="info-banner__list">
+                    <li>Économise une requête HTTP</li>
+                    <li>Améliore les performances de chargement</li>
+                    <li>Réduit la taille jusqu'à 80%</li>
+                    <li>Parfait pour les petits projets</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content: JavaScript -->
+        <div id="tab-js" class="tab-content">
+            <div class="info-banner">
+                <h3 class="info-banner__title">⚡ Compression JavaScript</h3>
+                <p class="info-banner__text">Compressez votre code JavaScript pour l'intégrer dans vos pages :</p>
+                <ul class="info-banner__list">
+                    <li>Réduit drastiquement la taille du code</li>
+                    <li>Fonctionne avec ES6+ et tous les frameworks</li>
+                    <li>Idéal pour scripts inline ou stockage</li>
+                    <li>Conserve toute la fonctionnalité du code</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content: HTML -->
+        <div id="tab-html" class="tab-content">
+            <div class="info-banner">
+                <h3 class="info-banner__title">🌐 Compression HTML</h3>
+                <p class="info-banner__text">Compressez du HTML complet ou des fragments :</p>
+                <ul class="info-banner__list">
+                    <li>Parfait pour templates ou composants</li>
+                    <li>Stockez des pages complètes compressées</li>
+                    <li>Utile pour emails HTML ou newsletters</li>
+                    <li>Garde tous les attributs et structures</li>
+                </ul>
+                <p class="info-banner__text info-banner__text--tip">
+                    <strong>💡 Astuce :</strong> Pour un fichier HTML compressé, vous avez 2 options :
+                </p>
+                <ul class="info-banner__list">
+                    <li><strong>Option 1 :</strong> Décompressez-le puis collez dans un nouveau fichier .html</li>
+                    <li><strong>Option 2 :</strong> Générez un fichier HTML auto-décompressant (voir ci-dessous après compression)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content: JSON -->
+        <div id="tab-json" class="tab-content">
+            <div class="info-banner">
+                <h3 class="info-banner__title">📋 Compression JSON</h3>
+                <p class="info-banner__text">Compressez vos données JSON volumineuses :</p>
+                <ul class="info-banner__list">
+                    <li>Réduit la taille de vos configurations</li>
+                    <li>Stockage de données optimisé</li>
+                    <li>Parfait pour localStorage/sessionStorage</li>
+                    <li>Idéal pour APIs ou transferts de données</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content: Text -->
+        <div id="tab-text" class="tab-content">
+            <div class="info-banner">
+                <h3 class="info-banner__title">📝 Compression Texte</h3>
+                <p class="info-banner__text">Compressez n'importe quel texte :</p>
+                <ul class="info-banner__list">
+                    <li>Articles, documentation, logs</li>
+                    <li>Markdown, XML, CSV, etc.</li>
+                    <li>Stockage de texte volumineux</li>
+                    <li>Transfert de données textuelles</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-section__header">
+                <label for="input" class="input-section__label" id="input-title">
+                    📝 Votre code à compresser :
+                </label>
+                <span class="input-section__counter" id="char-count">0 caractères</span>
+            </div>
+            
+            <textarea 
+                id="input" 
+                class="input-section__textarea"
+                oninput="updateCharCount()" 
+                placeholder="Collez votre code ici..."
+                aria-label="Zone de saisie du code"
+            ></textarea>
+            
+            <!-- File Upload -->
+            <div class="file-upload">
+                <label for="file-upload" class="file-upload__label">
+                    📁 Ou charger un fichier (compressé .txt ou code source)
+                </label>
+                <input 
+                    type="file" 
+                    id="file-upload" 
+                    class="file-upload__input"
+                    accept=".txt,.css,.js,.html,.json" 
+                    onchange="loadFile()"
+                >
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="actions__btn actions__btn--primary" onclick="compress()">
+                📦 Compresser
+            </button>
+            <button class="actions__btn actions__btn--secondary" onclick="decompress()">
+                📂 Décompresser
+            </button>
+            <button class="actions__btn actions__btn--secondary" onclick="beautify()">
+                ✨ Formater
+            </button>
+            <button class="actions__btn actions__btn--danger" onclick="clearAll()">
+                🗑️ Effacer
+            </button>
+        </div>
+
+        <!-- Statistics -->
+        <div id="stats" class="stats" style="display: none;">
+            <div class="stats__grid">
+                <div class="stats__card">
+                    <div class="stats__label">📊 Taille originale</div>
+                    <div class="stats__value" id="original-size">0</div>
+                </div>
+                <div class="stats__card">
+                    <div class="stats__label">📦 Taille compressée</div>
+                    <div class="stats__value" id="compressed-size">0</div>
+                </div>
+                <div class="stats__card">
+                    <div class="stats__label">💾 Gain d'espace</div>
+                    <div class="stats__value stats__value--success" id="savings">0%</div>
+                </div>
+                <div class="stats__card">
+                    <div class="stats__label">⚡ Ratio</div>
+                    <div class="stats__value" id="ratio">0:1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Sections -->
+        <div id="output-sections" class="outputs" style="display: none;">
+            
+            <!-- Compressed Output -->
+            <section class="output">
+                <header class="output__header">
+                    <h3 class="output__title">📄 Code Compressé</h3>
+                    <span class="output__badge">SAUVEGARDE</span>
+                </header>
+                <p class="output__description">
+                    Sauvegardez cette version compressée. Vous pourrez la décompresser plus tard pour modifications.
+                </p>
+                <div class="code-block">
+                    <button class="code-block__copy" onclick="copyCompressed()">📋 Copier</button>
+                    <pre class="code-block__content" id="compressed-output"></pre>
+                </div>
+                <button class="output__download" onclick="downloadCompressed()">
+                    💾 Télécharger en .txt
+                </button>
+            </section>
+
+            <!-- Integration Code -->
+            <section id="integration-section" class="output">
+                <header class="output__header">
+                    <h3 class="output__title">🔧 Code d'intégration</h3>
+                    <span class="output__badge output__badge--html">HTML</span>
+                </header>
+                <p class="output__description">
+                    Code à insérer dans votre HTML.
+                </p>
+                <div class="code-block">
+                    <button class="code-block__copy" onclick="copyIntegration()">📋 Copier</button>
+                    <pre class="code-block__content" id="integration-output"></pre>
+                </div>
+            </section>
+
+            <!-- Self-Extracting HTML -->
+            <section id="html-self-extract" class="output">
+                <header class="output__header">
+                    <h3 class="output__title">🎯 Fichier HTML Auto-Décompressant</h3>
+                    <span class="output__badge output__badge--special">RECOMMANDÉ</span>
+                </header>
+                <p class="output__description">
+                    <strong>Fichier HTML prêt à l'emploi !</strong> Ce code crée un fichier HTML qui se décompresse automatiquement au chargement. 
+                    Copiez ce code dans un nouveau fichier <code class="output__code">.html</code> et ouvrez-le directement dans votre navigateur.
+                </p>
+                <div class="code-block">
+                    <button class="code-block__copy" onclick="copySelfExtract()">📋 Copier</button>
+                    <pre class="code-block__content" id="self-extract-output"></pre>
+                </div>
+                <button class="output__download" onclick="downloadSelfExtract()">
+                    💾 Télécharger le fichier .html
+                </button>
+            </section>
+
+            <!-- Decompression Code -->
+            <section id="decompression-section" class="output">
+                <header class="output__header">
+                    <h3 class="output__title">🔓 Code de décompression JavaScript</h3>
+                    <span class="output__badge output__badge--js">JS</span>
+                </header>
+                <p class="output__description">
+                    Utilisez ce code pour décompresser en JavaScript (ex: dans Node.js ou un script).
+                </p>
+                <div class="code-block">
+                    <button class="code-block__copy" onclick="copyDecompression()">📋 Copier</button>
+                    <pre class="code-block__content" id="decompression-output"></pre>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
